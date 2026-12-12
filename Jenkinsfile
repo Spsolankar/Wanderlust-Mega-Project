@@ -97,38 +97,25 @@ pipeline {
             steps{
                 script{
                         dir('backend'){
-                            docker_build("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","trainwithshubham")
+                            docker_build("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","solankars")
                         }
                     
                         dir('frontend'){
-                            docker_build("wanderlust-frontend-beta","${params.FRONTEND_DOCKER_TAG}","trainwithshubham")
+                            docker_build("wanderlust-frontend-beta","${params.FRONTEND_DOCKER_TAG}","solankars")
                         }
                 }
             }
         }
         
-        stage("Push to DockerHub") {
-    steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'dockerhubCred',
-            usernameVariable: 'dockerhubuser',
-            passwordVariable: 'dockerhubpass'
-        )]) {
-            sh '''
-                echo "$dockerhubpass" | docker login \
-                    -u "$dockerhubuser" \
-                    --password-stdin
-
-                docker tag notes-app:latest \
-                    "$dockerhubuser/notes-app:latest"
-
-                docker push "$dockerhubuser/notes-app:latest"
-
-                docker logout
-            '''
+        stage("Docker: Push to DockerHub"){
+            steps{
+                script{
+                    docker_push("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","solankars") 
+                    docker_push("wanderlust-frontend-beta","${params.FRONTEND_DOCKER_TAG}","solankars")
+                }
+            }
         }
     }
-}
     post{
         success{
             archiveArtifacts artifacts: '*.xml', followSymlinks: false
