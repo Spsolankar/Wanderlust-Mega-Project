@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: solankars/wanderlust-backend-beta:v2.1
+          image: solankars/wanderlust-backend-beta:v3.7
           ports:
             - containerPort: 8080
 ---
