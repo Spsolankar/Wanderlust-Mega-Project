@@ -45,13 +45,26 @@ pipeline {
             }
         }
 
-        stage("OWASP: Dependency check"){
-            steps{
-                script{
-                    owasp_dependency()
-                }
-            }
+            stage('OWASP Dependency Check') {
+    steps {
+        dependencyCheck(
+            odcInstallation: 'OWASP',
+            additionalArguments: '''
+                --scan ./
+                --log dependency-check-debug.log
+                --nvdApiDelay 10000
+                --nvdApiResultsPerPage 500
+            '''
+        )
+    }
+    post {
+        always {
+            dependencyCheckPublisher(
+                pattern: '**/dependency-check-report.xml'
+            )
         }
+    }
+}
         
         stage("SonarQube: Code Analysis"){
             steps{
