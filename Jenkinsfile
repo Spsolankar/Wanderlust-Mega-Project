@@ -44,6 +44,18 @@ pipeline {
                 }
             }
         }
+        
+stage('NPM Security Audit') {
+    steps {
+        dir('frontend') {
+            sh 'npm audit --package-lock-only'
+        }
+
+        dir('backend') {
+            sh 'npm audit --package-lock-only'
+        }
+    }
+}
 
             stage('OWASP Dependency Check') {
     steps {
