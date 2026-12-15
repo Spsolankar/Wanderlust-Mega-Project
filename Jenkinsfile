@@ -44,6 +44,24 @@ pipeline {
                 }
             }
         }
+
+          stage('Check Node Environment') {
+            steps {
+                sh '''
+                    echo "Running on:"
+                    hostname
+
+                    echo "Checking Node.js:"
+                    node --version || true
+
+                    echo "Checking npm:"
+                    npm --version || true
+
+                    echo "Current PATH:"
+                    echo $PATH
+                '''
+            }
+        }
         
 stage('NPM Security Audit') {
     steps {
