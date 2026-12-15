@@ -1,6 +1,6 @@
 @Library('Shared') _
 pipeline {
-    agent {label 'Node'}
+    agent any
     
     environment{
         SONAR_HOME = tool "Sonar"
@@ -45,47 +45,18 @@ pipeline {
             }
         }
 
-          stage('Check Node Environment') {
-            steps {
-                sh '''
-                    echo "Running on:"
-                    hostname
 
-                    echo "Checking Node.js:"
-                    node --version || true
-
-                    echo "Checking npm:"
-                    npm --version || true
-
-                    echo "Current PATH:"
-                    echo $PATH
-                '''
-            }
-        }
-        
-stage('NPM Security Audit') {
-    steps {
-        dir('frontend') {
-            sh 'npm audit --package-lock-only'
-        }
-
-        dir('backend') {
-            sh 'npm audit --package-lock-only'
-        }
-    }
-}
-
-            stage('OWASP Dependency Check') {
+        stage('OWASP Dependency Check') {
     steps {
         dependencyCheck(
             odcInstallation: 'OWASP',
             additionalArguments: '''
-                --scan ./
+               --scan ./
                 --format XML
                 --log dependency-check-debug.log
                 --nvdApiDelay 10000
                 --nvdApiResultsPerPage 500
-                --disableNodeAudit
+               
             '''
         )
     }
@@ -152,7 +123,7 @@ stage('NPM Security Audit') {
             }
         }
         
-        stage("Docker: Push to DockerHub"){
+     stage("Docker: Push to DockerHub"){
             steps{
                 script{
                     docker_push("wanderlust-backend-beta","${params.BACKEND_DOCKER_TAG}","solankars") 
