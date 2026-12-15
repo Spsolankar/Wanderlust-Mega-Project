@@ -51,9 +51,11 @@ pipeline {
             odcInstallation: 'OWASP',
             additionalArguments: '''
                 --scan ./
+                --format XML
                 --log dependency-check-debug.log
                 --nvdApiDelay 10000
                 --nvdApiResultsPerPage 500
+                --disableNodeAudit
             '''
         )
     }
